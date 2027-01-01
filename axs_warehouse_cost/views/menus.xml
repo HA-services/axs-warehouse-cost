@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_axwc_adjustment" name="Cost Adjustments" parent="stock.menu_stock_warehouse_mgmt"
+              action="action_axwc_adjustment" sequence="40" groups="axs_warehouse_cost.group_axwc_user"/>
+    <menuitem id="menu_axwc_landed_cost" name="Transfer Landed Costs" parent="stock.menu_stock_warehouse_mgmt"
+              action="action_axwc_landed_cost" sequence="41" groups="axs_warehouse_cost.group_axwc_manager"/>
+    <menuitem id="menu_axwc_reporting" name="Warehouse Costing" parent="stock.menu_warehouse_report" sequence="90"
+              groups="axs_warehouse_cost.group_axwc_user"/>
+    <menuitem id="menu_axwc_position" name="Warehouse Costs" parent="menu_axwc_reporting" action="action_axwc_position" sequence="1"/>
+    <menuitem id="menu_axwc_history" name="Cost Change History" parent="menu_axwc_reporting" action="action_axwc_history" sequence="2"/>
+    <menuitem id="menu_axwc_valuation" name="Stock Valuation by Warehouse" parent="menu_axwc_reporting" action="action_axwc_valuation_wizard" sequence="3"/>
+    <menuitem id="menu_axwc_analysis" name="Costing Analysis" parent="menu_axwc_reporting" action="action_axwc_analysis" sequence="4"/>
+    <menuitem id="menu_axwc_cost_io" name="Import or Export Costs" parent="menu_axwc_reporting" action="action_axwc_cost_io" sequence="5"/>
+</odoo>

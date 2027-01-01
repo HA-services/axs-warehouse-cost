@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_axwc_rebuild_wizard" model="ir.ui.view">
+        <field name="name">axwc.rebuild.wizard.form</field>
+        <field name="model">axwc.rebuild.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Rebuild Warehouse Costs">
+                <div class="alert alert-warning" role="alert">
+                    The warehouse costs and history of the selected products are deleted and created again.
+                </div>
+                <group>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="mode" widget="radio"/>
+                    <field name="product_ids" widget="many2many_tags"/>
+                </group>
+                <footer>
+                    <button name="action_rebuild" type="object" string="Rebuild" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_axwc_rebuild" model="ir.actions.act_window">
+        <field name="name">Rebuild Warehouse Costs</field>
+        <field name="res_model">axwc.rebuild.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_axwc_valuation_wizard" model="ir.ui.view">
+        <field name="name">axwc.valuation.wizard.form</field>
+        <field name="model">axwc.valuation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stock Valuation by Warehouse">
+                <group>
+                    <group>
+                        <field name="date"/>
+                        <field name="report_type" widget="radio"/>
+                        <field name="include_empty"/>
+                    </group>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="company_id" invisible="1"/>
+                        <field name="warehouse_ids" widget="many2many_tags" placeholder="All warehouses"/>
+                        <field name="categ_ids" widget="many2many_tags" placeholder="All categories"/>
+                        <field name="product_ids" widget="many2many_tags" placeholder="All products"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_view" type="object" string="View" class="btn-primary"/>
+                    <button name="action_pdf" type="object" string="PDF"/>
+                    <button name="action_excel" type="object" string="Excel"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_axwc_valuation_wizard" model="ir.actions.act_window">
+        <field name="name">Stock Valuation by Warehouse</field>
+        <field name="res_model">axwc.valuation.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_axwc_valuation_line_list" model="ir.ui.view">
+        <field name="name">axwc.valuation.line.list</field>
+        <field name="model">axwc.valuation.line</field>
+        <field name="arch" type="xml">
+            <list string="Stock Valuation" create="0" edit="0" delete="0">
+                <field name="warehouse_id"/>
+                <field name="product_id"/>
+                <field name="categ_id" optional="show"/>
+                <field name="quantity" sum="Quantity"/>
+                <field name="uom_id" optional="show"/>
+                <field name="cost"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="value" sum="Value"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_axwc_valuation_line_pivot" model="ir.ui.view">
+        <field name="name">axwc.valuation.line.pivot</field>
+        <field name="model">axwc.valuation.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Warehouse Comparison">
+                <field name="product_id" type="row"/>
+                <field name="warehouse_id" type="col"/>
+                <field name="cost" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_axwc_valuation_line_search" model="ir.ui.view">
+        <field name="name">axwc.valuation.line.search</field>
+        <field name="model">axwc.valuation.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="warehouse_id"/>
+                <group>
+                    <filter string="Warehouse" name="group_warehouse" context="{'group_by': 'warehouse_id'}"/>
+                    <filter string="Product Category" name="group_category" context="{'group_by': 'categ_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_axwc_valuation_line" model="ir.actions.act_window">
+        <field name="name">Stock Valuation</field>
+        <field name="res_model">axwc.valuation.line</field>
+        <field name="view_mode">list,pivot</field>
+    </record>
+
+    <record id="view_axwc_cost_io" model="ir.ui.view">
+        <field name="name">axwc.cost.io.form</field>
+        <field name="model">axwc.cost.io</field>
+        <field name="arch" type="xml">
+            <form string="Import or Export Warehouse Costs">
+                <p class="text-muted">
+                    Export the costs as a spreadsheet with one row per product and one column per warehouse code,
+                    change the costs, then import the file: a cost adjustment is prepared with the changed costs.
+                </p>
+                <group>
+                    <group string="Export">
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="categ_ids" widget="many2many_tags" placeholder="All categories"/>
+                        <button name="action_export" type="object" string="Export Costs" icon="fa-download" class="btn-secondary" colspan="2"/>
+                    </group>
+                    <group string="Import">
+                        <field name="file" filename="filename"/>
+                        <field name="filename" invisible="1"/>
+                        <field name="reason"/>
+                        <button name="action_import" type="object" string="Import Costs" icon="fa-upload" class="btn-primary" colspan="2"/>
+                    </group>
+                </group>
+                <footer>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_axwc_cost_io" model="ir.actions.act_window">
+        <field name="name">Import or Export Warehouse Costs</field>
+        <field name="res_model">axwc.cost.io</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

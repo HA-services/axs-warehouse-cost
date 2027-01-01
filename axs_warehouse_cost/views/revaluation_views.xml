@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_valuation_layer_revaluation_form_axwc" model="ir.ui.view">
+        <field name="name">stock.valuation.layer.revaluation.form.axwc</field>
+        <field name="model">stock.valuation.layer.revaluation</field>
+        <field name="inherit_id" ref="stock_account.stock_valuation_layer_revaluation_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='reason']" position="before">
+                <field name="axwc_enabled" invisible="1"/>
+                <field name="axwc_warehouse_id" options="{'no_create': True}"
+                       domain="[('company_id', '=', company_id)]" placeholder="All warehouses, by quantity" attrs="{'invisible': [('axwc_enabled', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

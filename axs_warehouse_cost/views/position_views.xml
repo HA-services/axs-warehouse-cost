@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_axwc_position_list" model="ir.ui.view">
+        <field name="name">axwc.position.list</field>
+        <field name="model">axwc.position</field>
+        <field name="arch" type="xml">
+            <tree string="Warehouse Costs" create="0" edit="0" delete="0" decoration-danger="quantity &lt; 0" decoration-muted="quantity == 0">
+                <field name="product_id"/>
+                <field name="categ_id" optional="hide"/>
+                <field name="warehouse_id"/>
+                <field name="quantity" sum="Quantity"/>
+                <field name="uom_id" optional="show"/>
+                <field name="average_cost"/>
+                <field name="company_cost" optional="show"/>
+                <field name="difference_percent" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="value" sum="Value"/>
+                <field name="last_date" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <button name="action_view_history" type="object" icon="fa-history" title="Cost history"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_axwc_position_search" model="ir.ui.view">
+        <field name="name">axwc.position.search</field>
+        <field name="model">axwc.position</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="warehouse_id"/>
+                <field name="categ_id"/>
+                <filter string="In Stock" name="in_stock" domain="[('quantity', '&gt;', 0)]"/>
+                <filter string="Negative Stock" name="negative" domain="[('quantity', '&lt;', 0)]"/>
+                <separator/>
+                <group>
+                    <filter string="Warehouse" name="group_warehouse" context="{'group_by': 'warehouse_id'}"/>
+                    <filter string="Product" name="group_product" context="{'group_by': 'product_id'}"/>
+                    <filter string="Product Category" name="group_category" context="{'group_by': 'categ_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_axwc_position_pivot" model="ir.ui.view">
+        <field name="name">axwc.position.pivot</field>
+        <field name="model">axwc.position</field>
+        <field name="arch" type="xml">
+            <pivot string="Warehouse Costs" sample="1">
+                <field name="product_id" type="row"/>
+                <field name="warehouse_id" type="col"/>
+                <field name="value" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_axwc_position_graph" model="ir.ui.view">
+        <field name="name">axwc.position.graph</field>
+        <field name="model">axwc.position</field>
+        <field name="arch" type="xml">
+            <graph string="Stock Value by Warehouse" type="bar" sample="1">
+                <field name="warehouse_id"/>
+                <field name="value" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_axwc_position" model="ir.actions.act_window">
+        <field name="name">Warehouse Costs</field>
+        <field name="res_model">axwc.position</field>
+        <field name="view_mode">tree,pivot,graph</field>
+        <field name="context">{'search_default_in_stock': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No warehouse costs yet</p>
+            <p>Turn on Warehouse Costing in the Inventory settings. Costs are recorded with every receipt, delivery and transfer; use Rebuild Warehouse Costs to start from the current stock.</p>
+        </field>
+    </record>
+
+    <record id="action_axwc_analysis" model="ir.actions.act_window">
+        <field name="name">Costing Analysis</field>
+        <field name="res_model">axwc.position</field>
+        <field name="view_mode">graph,pivot,tree</field>
+        <field name="context">{'search_default_in_stock': 1}</field>
+    </record>
+
+    <record id="view_axwc_history_list" model="ir.ui.view">
+        <field name="name">axwc.history.list</field>
+        <field name="model">axwc.history</field>
+        <field name="arch" type="xml">
+            <tree string="Cost Change History" create="0" edit="0" delete="0">
+                <field name="date"/>
+                <field name="product_id"/>
+                <field name="warehouse_id"/>
+                <field name="entry_type" widget="badge"/>
+                <field name="reference"/>
+                <field name="quantity" sum="Quantity"/>
+                <field name="unit_cost" optional="show"/>
+                <field name="cost_before"/>
+                <field name="cost_after"/>
+                <field name="cost_change" optional="hide" decoration-success="cost_change &lt; 0" decoration-danger="cost_change &gt; 0"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="value" sum="Value"/>
+                <field name="qty_after" optional="show"/>
+                <field name="value_after" optional="hide"/>
+                <field name="reason" optional="show"/>
+                <field name="user_id" optional="hide" widget="many2one_avatar_user"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_axwc_history_form" model="ir.ui.view">
+        <field name="name">axwc.history.form</field>
+        <field name="model">axwc.history</field>
+        <field name="arch" type="xml">
+            <form string="Cost Change" create="0" edit="0" delete="0">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_document" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                                invisible="not picking_id and not adjustment_id and not landed_cost_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Source</span></div>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="product_id"/>
+                            <field name="warehouse_id"/>
+                            <field name="entry_type"/>
+                            <field name="date"/>
+                            <field name="reference"/>
+                            <field name="reason"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="quantity"/>
+                            <field name="unit_cost"/>
+                            <field name="value"/>
+                            <field name="cost_before"/>
+                            <field name="cost_after"/>
+                            <field name="qty_before"/>
+                            <field name="qty_after"/>
+                            <field name="value_before"/>
+                            <field name="value_after"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="picking_id"/>
+                        <field name="move_id"/>
+                        <field name="adjustment_id"/>
+                        <field name="landed_cost_id"/>
+                        <field name="user_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_axwc_history_search" model="ir.ui.view">
+        <field name="name">axwc.history.search</field>
+        <field name="model">axwc.history</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="warehouse_id"/>
+                <field name="reference"/>
+                <field name="reason"/>
+                <field name="categ_id"/>
+                <field name="user_id"/>
+                <filter string="Cost Changed" name="cost_changed" domain="[('cost_change', '!=', 0)]"/>
+                <separator/>
+                <filter string="Receipts" name="receipts" domain="[('entry_type', 'in', ('receipt', 'return'))]"/>
+                <filter string="Deliveries" name="deliveries" domain="[('entry_type', '=', 'delivery')]"/>
+                <filter string="Transfers" name="transfers" domain="[('entry_type', 'in', ('transfer_in', 'transfer_out'))]"/>
+                <filter string="Adjustments" name="adjustments" domain="[('entry_type', 'in', ('manual', 'revaluation', 'adjustment', 'opening'))]"/>
+                <filter string="Landed Costs" name="landed" domain="[('entry_type', 'in', ('landed', 'price_difference'))]"/>
+                <separator/>
+                <filter string="Date" name="date" date="date"/>
+                <group>
+                    <filter string="Warehouse" name="group_warehouse" context="{'group_by': 'warehouse_id'}"/>
+                    <filter string="Product" name="group_product" context="{'group_by': 'product_id'}"/>
+                    <filter string="Type" name="group_type" context="{'group_by': 'entry_type'}"/>
+                    <filter string="Month" name="group_month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_axwc_history_pivot" model="ir.ui.view">
+        <field name="name">axwc.history.pivot</field>
+        <field name="model">axwc.history</field>
+        <field name="arch" type="xml">
+            <pivot string="Cost Change History" sample="1">
+                <field name="warehouse_id" type="row"/>
+                <field name="entry_type" type="col"/>
+                <field name="value" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_axwc_history_graph" model="ir.ui.view">
+        <field name="name">axwc.history.graph</field>
+        <field name="model">axwc.history</field>
+        <field name="arch" type="xml">
+            <graph string="Value Changes" type="line" sample="1">
+                <field name="date" interval="month"/>
+                <field name="warehouse_id"/>
+                <field name="value" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_axwc_history" model="ir.actions.act_window">
+        <field name="name">Cost Change History</field>
+        <field name="res_model">axwc.history</field>
+        <field name="view_mode">tree,pivot,graph,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No cost changes yet</p>
+            <p>Every receipt, delivery, transfer and adjustment that changes a warehouse cost is logged here with the old and new cost.</p>
+        </field>
+    </record>
+</odoo>

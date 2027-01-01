@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_axwc_position_user,axwc.position user,model_axwc_position,axs_warehouse_cost.group_axwc_user,1,0,0,0
+access_axwc_history_user,axwc.history user,model_axwc_history,axs_warehouse_cost.group_axwc_user,1,0,0,0
+access_axwc_adjustment_user,axwc.adjustment user,model_axwc_adjustment,axs_warehouse_cost.group_axwc_user,1,1,1,1
+access_axwc_adjustment_manager,axwc.adjustment manager,model_axwc_adjustment,axs_warehouse_cost.group_axwc_manager,1,1,1,1
+access_axwc_adjustment_line_user,axwc.adjustment.line user,model_axwc_adjustment_line,axs_warehouse_cost.group_axwc_user,1,1,1,1
+access_axwc_adjustment_line_manager,axwc.adjustment.line manager,model_axwc_adjustment_line,axs_warehouse_cost.group_axwc_manager,1,1,1,1
+access_axwc_landed_cost_user,axwc.landed.cost user,model_axwc_landed_cost,axs_warehouse_cost.group_axwc_user,1,0,0,0
+access_axwc_landed_cost_manager,axwc.landed.cost manager,model_axwc_landed_cost,axs_warehouse_cost.group_axwc_manager,1,1,1,1
+access_axwc_landed_cost_line_user,axwc.landed.cost.line user,model_axwc_landed_cost_line,axs_warehouse_cost.group_axwc_user,1,0,0,0
+access_axwc_landed_cost_line_manager,axwc.landed.cost.line manager,model_axwc_landed_cost_line,axs_warehouse_cost.group_axwc_manager,1,1,1,1
+access_axwc_landed_cost_split_user,axwc.landed.cost.split user,model_axwc_landed_cost_split,axs_warehouse_cost.group_axwc_user,1,0,0,0
+access_axwc_landed_cost_split_manager,axwc.landed.cost.split manager,model_axwc_landed_cost_split,axs_warehouse_cost.group_axwc_manager,1,1,1,1
+access_axwc_rebuild_wizard_manager,axwc.rebuild.wizard manager,model_axwc_rebuild_wizard,axs_warehouse_cost.group_axwc_manager,1,1,1,1
+access_axwc_valuation_wizard_user,axwc.valuation.wizard user,model_axwc_valuation_wizard,axs_warehouse_cost.group_axwc_user,1,1,1,1
+access_axwc_valuation_line_user,axwc.valuation.line user,model_axwc_valuation_line,axs_warehouse_cost.group_axwc_user,1,1,1,1
+access_axwc_cost_io_user,axwc.cost.io user,model_axwc_cost_io,axs_warehouse_cost.group_axwc_user,1,1,1,1

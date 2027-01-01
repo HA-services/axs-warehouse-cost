@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_axwc_adjustment" model="ir.sequence">
+        <field name="name">Warehouse Cost Adjustment</field>
+        <field name="code">axwc.adjustment</field>
+        <field name="prefix">WCA/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_axwc_landed_cost" model="ir.sequence">
+        <field name="name">Transfer Landed Cost</field>
+        <field name="code">axwc.landed.cost</field>
+        <field name="prefix">WLC/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

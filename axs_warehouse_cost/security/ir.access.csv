@@ -1,0 +1,21 @@
+id,name,model_id,group_id/id,operation,domain
+access_axwc_position_user,axwc.position user,axwc.position,axs_warehouse_cost.group_axwc_user,r,
+access_axwc_history_user,axwc.history user,axwc.history,axs_warehouse_cost.group_axwc_user,r,
+access_axwc_adjustment_user,axwc.adjustment user,axwc.adjustment,axs_warehouse_cost.group_axwc_user,crud,
+access_axwc_adjustment_manager,axwc.adjustment manager,axwc.adjustment,axs_warehouse_cost.group_axwc_manager,crud,
+access_axwc_adjustment_line_user,axwc.adjustment.line user,axwc.adjustment.line,axs_warehouse_cost.group_axwc_user,crud,
+access_axwc_adjustment_line_manager,axwc.adjustment.line manager,axwc.adjustment.line,axs_warehouse_cost.group_axwc_manager,crud,
+access_axwc_landed_cost_user,axwc.landed.cost user,axwc.landed.cost,axs_warehouse_cost.group_axwc_user,r,
+access_axwc_landed_cost_manager,axwc.landed.cost manager,axwc.landed.cost,axs_warehouse_cost.group_axwc_manager,crud,
+access_axwc_landed_cost_line_user,axwc.landed.cost.line user,axwc.landed.cost.line,axs_warehouse_cost.group_axwc_user,r,
+access_axwc_landed_cost_line_manager,axwc.landed.cost.line manager,axwc.landed.cost.line,axs_warehouse_cost.group_axwc_manager,crud,
+access_axwc_landed_cost_split_user,axwc.landed.cost.split user,axwc.landed.cost.split,axs_warehouse_cost.group_axwc_user,r,
+access_axwc_landed_cost_split_manager,axwc.landed.cost.split manager,axwc.landed.cost.split,axs_warehouse_cost.group_axwc_manager,crud,
+access_axwc_rebuild_wizard_manager,axwc.rebuild.wizard manager,axwc.rebuild.wizard,axs_warehouse_cost.group_axwc_manager,crud,
+access_axwc_valuation_wizard_user,axwc.valuation.wizard user,axwc.valuation.wizard,axs_warehouse_cost.group_axwc_user,crud,
+access_axwc_valuation_line_user,axwc.valuation.line user,axwc.valuation.line,axs_warehouse_cost.group_axwc_user,crud,
+access_axwc_cost_io_user,axwc.cost.io user,axwc.cost.io,axs_warehouse_cost.group_axwc_user,crud,
+rule_axwc_position_company,Warehouse cost: companies,axwc.position,,crud,"[('company_id', 'in', company_ids)]"
+rule_axwc_history_company,Warehouse cost history: companies,axwc.history,,crud,"[('company_id', 'in', company_ids)]"
+rule_axwc_adjustment_company,Cost adjustment: companies,axwc.adjustment,,crud,"[('company_id', 'in', company_ids)]"
+rule_axwc_landed_company,Transfer landed cost: companies,axwc.landed.cost,,crud,"[('company_id', 'in', company_ids)]"

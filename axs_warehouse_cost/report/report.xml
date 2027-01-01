@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_valuation" model="ir.actions.report">
+        <field name="name">Stock Valuation by Warehouse</field>
+        <field name="model">axwc.valuation.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">axs_warehouse_cost.report_valuation</field>
+        <field name="print_report_name">'Warehouse Valuation'</field>
+    </record>
+
+    <template id="report_valuation">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <t t-set="rows" t-value="o._rows()"/>
+                    <div class="page">
+                        <h2>Stock Valuation by Warehouse</h2>
+                        <p>
+                            <span t-out="o.company_id.name"/>, at <span t-out="o.date" t-options="{'widget': 'datetime'}"/>
+                            <t t-if="o.warehouse_ids">, <span t-out="', '.join(o.warehouse_ids.mapped('name'))"/></t>
+                        </p>
+                        <t t-if="o.report_type == 'summary'">
+                            <table class="table table-sm o_main_table">
+                                <thead><tr><th>Warehouse</th><th class="text-end">Products</th><th class="text-end">Quantity</th><th class="text-end">Value</th></tr></thead>
+                                <tbody>
+                                    <t t-set="grand" t-value="0.0"/>
+                                    <tr t-foreach="o._summary(rows)" t-as="item">
+                                        <t t-set="grand" t-value="grand + item[1][2]"/>
+                                        <td><span t-out="item[0].name or 'Other locations'"/></td>
+                                        <td class="text-end"><span t-out="item[1][0]"/></td>
+                                        <td class="text-end"><span t-out="'%.2f' % item[1][1]"/></td>
+                                        <td class="text-end"><span t-out="item[1][2]" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                                    </tr>
+                                    <tr class="border-top fw-bold">
+                                        <td colspan="3">Total</td>
+                                        <td class="text-end"><span t-out="grand" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                        <t t-elif="o.report_type == 'comparison'">
+                            <t t-set="comparison" t-value="o._comparison(rows)"/>
+                            <table class="table table-sm o_main_table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th t-foreach="comparison[0]" t-as="wh" class="text-end"><span t-out="wh.name or 'Other locations'"/></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="comparison[1]" t-as="item">
+                                        <td><span t-out="item[0].display_name"/></td>
+                                        <td t-foreach="comparison[0]" t-as="wh" class="text-end">
+                                            <t t-if="wh in item[1]"><span t-out="item[1][wh][2]" t-options="{'widget': 'float', 'precision': 2}"/></t>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p class="text-muted small">Average cost per unit in each warehouse.</p>
+                        </t>
+                        <t t-else="">
+                            <table class="table table-sm o_main_table">
+                                <thead>
+                                    <tr><th>Warehouse</th><th>Product</th><th class="text-end">Quantity</th><th class="text-end">Average Cost</th><th class="text-end">Value</th></tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="grand" t-value="0.0"/>
+                                    <tr t-foreach="rows" t-as="row">
+                                        <t t-set="grand" t-value="grand + row[3]"/>
+                                        <td><span t-out="row[1].name or 'Other locations'"/></td>
+                                        <td><span t-out="row[0].display_name"/></td>
+                                        <td class="text-end"><span t-out="'%.2f' % row[2]"/> <span t-out="row[0].uom_id.name"/></td>
+                                        <td class="text-end"><span t-out="row[4]" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                                        <td class="text-end"><span t-out="row[3]" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                                    </tr>
+                                    <tr class="border-top fw-bold">
+                                        <td colspan="4">Total</td>
+                                        <td class="text-end"><span t-out="grand" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_axwc" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.axwc</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='stock']" position="inside">
+                <block title="Warehouse Costing" name="axwc_setting_container">
+                    <setting id="axwc_enabled" string="Warehouse Costing" help="Keep an average cost per product and warehouse.">
+                        <field name="axwc_enabled"/>
+                        <div class="mt8" invisible="not axwc_enabled">
+                            <field name="axwc_layers" invisible="1"/>
+                            <button name="%(axs_warehouse_cost.action_axwc_rebuild)d" type="action" string="Rebuild Warehouse Costs" icon="arrow_forward" class="btn-link"/>
+                        </div>
+                    </setting>
+                    <setting id="axwc_accounting" string="Value Stock at Warehouse Cost" invisible="not axwc_enabled or not axwc_layers"
+                             help="Deliveries are valued at the cost of their warehouse and the product cost follows the average of all warehouses.">
+                        <field name="axwc_accounting"/>
+                        <div class="mt8" invisible="not axwc_accounting">
+                            <label for="axwc_adjust_account_id" string="Adjustment Account" class="o_light_label me-2"/>
+                            <field name="axwc_adjust_account_id" options="{'no_create': True}"/>
+                        </div>
+                    </setting>
+                    <setting id="axwc_approval" string="Approve Cost Adjustments" invisible="not axwc_enabled"
+                             help="Cost adjustments requested by users wait for a warehouse costing manager.">
+                        <field name="axwc_approval"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
